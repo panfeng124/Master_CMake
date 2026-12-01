@@ -7,10 +7,10 @@ cmake-build-release
 cmake-build*/
 build-*/
 build_*/
-*build*/
+build/
 cmake-build-*/
 out/build/
-out/install/
+**/out/install/
 .cxx/
 DerivedData/
 

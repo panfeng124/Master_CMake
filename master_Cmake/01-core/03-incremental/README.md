@@ -27,7 +27,7 @@
 在 PowerShell 中执行；每一步成功后再继续。若已能直接使用 cmake，可省略 Path 设置。
 
 ```powershell
-Set-Location 'F:\PF\LAB\Master_CMake\01-core\03-incremental'
+Set-Location (Join-Path (git rev-parse --show-toplevel) 'master_Cmake/01-core/03-incremental')
 $cmakeBin = 'C:\Program Files\JetBrains\CLion 2025.3.2\bin\cmake\win\x64\bin'
 $env:Path = "$cmakeBin;$env:Path"
 cmake -S . -B build -G 'Visual Studio 16 2019'

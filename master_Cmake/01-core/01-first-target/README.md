@@ -31,7 +31,7 @@ add_executable(lab_cli main.cpp)
 在 PowerShell 进入练习目录，使用本机 CLion 自带的工具。路径设置只在当前 PowerShell 会话中生效。
 
 ```powershell
-Set-Location 'F:\PF\LAB\Master_CMake\01-core\01-first-target'
+Set-Location (Join-Path (git rev-parse --show-toplevel) 'master_Cmake/01-core/01-first-target')
 $clion = 'C:\Program Files\JetBrains\CLion 2025.3.2\bin'
 $env:Path = "$clion\cmake\win\x64\bin;$clion\ninja\win\x64;$clion\mingw\bin;$env:Path"
 ```

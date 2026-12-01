@@ -9,7 +9,7 @@
 目标：在源码和目标文件仍然有效时，通过实际命令判断恢复缺失的程序需要哪一步。进入本目录，在 PowerShell 中运行：
 
 ```powershell
-Set-Location 'F:\PF\LAB\Master_CMake\01-core\04-restore-executable'
+Set-Location (Join-Path (git rev-parse --show-toplevel) 'master_Cmake/01-core/04-restore-executable')
 $env:Path = 'C:\Program Files\JetBrains\CLion 2025.3.2\bin\cmake\win\x64\bin;' + $env:Path
 cmake -S . -B build -G 'Visual Studio 16 2019'
 cmake --build build --config Debug
