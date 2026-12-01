@@ -24,3 +24,11 @@ Usage requirements from linked library targets will be propagated. Usage require
 Mutable:可变量
 hooks：钩子
 trace：追踪
+reserve:预留
+sequence：序列
+capacity：容量
+contiguous:连续的
+span：数据视图
+sub：子
+A span is a view over a contiguous sequence of objects
+insufficient:不充足的
