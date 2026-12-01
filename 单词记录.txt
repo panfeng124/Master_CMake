@@ -32,3 +32,6 @@ span：数据视图
 sub：子
 A span is a view over a contiguous sequence of objects
 insufficient:不充足的
+The number of characters extracted by the last unformatted input member function called for the object
+extracted:提取
+binary：二进制
