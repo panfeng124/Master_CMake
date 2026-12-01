@@ -21,3 +21,6 @@ probe:探针
 Atlas:地图集
 glyphAtlas：字形图集。
 Usage requirements from linked library targets will be propagated. Usage requirements of a target's dependencies affect compilation of its own sources.
+Mutable:可变量
+hooks：钩子
+trace：追踪
