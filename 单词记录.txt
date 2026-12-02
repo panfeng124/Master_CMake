@@ -35,3 +35,4 @@ insufficient:不充足的
 The number of characters extracted by the last unformatted input member function called for the object
 extracted:提取
 binary：二进制
+explicit:清楚的
