@@ -177,3 +177,24 @@ $<$<CONFIG:Debug>:LAB_DEBUG_DIAGNOSTICS>
 用 `target_compile_definitions(lab_version INTERFACE ...)` 声明这条要求后，编译使用方 `lab_probe` 的 `main.cpp` 时，只有 Debug 配置会从这条规则得到该宏。
 
 **打卡复查。** 在同一个 Visual Studio 构建目录分别构建 Debug、Release。两条编译 `main.cpp` 的命令中，仅 Debug 命令含 `LAB_DEBUG_DIAGNOSTICS`。两个程序均输出 `LAB v4!`，只有 Debug 程序继续输出 `Diagnostics enabled`。
+
+<a id="lesson-16"></a>
+
+## 第 16 课：让版本头文件把 C++17 要求传给应用
+
+[本课练习](../02-targets/06-interface-compile-features/README.md)
+
+`lab::version()` 现在返回 `std::string_view`。使用这个类型的头文件应直接包含 `<string_view>`，这样调用方先包含什么头文件都不会影响类型声明是否可见。打卡复查时补上了这个包含指令。
+
+```cmake
+target_compile_features(lab_version INTERFACE cxx_std_17)
+```
+
+`lab_version` 是纯头文件目标。编译 `main.cpp` 时，编译器会读到版本函数的定义，所以编译 `lab_probe` 需要至少 C++17。它用 `PRIVATE` 链接 `lab_version`，仍会消费这项要求。
+
+**打卡复查。** 用 VS 2022 在新的构建目录设置 `-DCMAKE_CXX_STANDARD=14`，构建 Debug 的 `lab_probe`。MSVC 编译 `main.cpp` 时使用 `/std:c++17`，编译 `diagnostics.cpp` 和 `status.cpp` 时仍用 `/std:c++14`。运行结果如下。
+
+```text
+LAB v4!
+Diagnostics enabled
+```
