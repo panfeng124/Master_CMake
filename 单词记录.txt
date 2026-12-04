@@ -37,3 +37,4 @@ extracted:提取
 binary：二进制
 explicit:清楚的
 The conditions may be based on the build configuration, target properties, platform information, or any other queryable information.
+Usage requirements of a target's dependencies affect compilation of its own sources.

@@ -198,3 +198,21 @@ target_compile_features(lab_version INTERFACE cxx_std_17)
 LAB v4!
 Diagnostics enabled
 ```
+
+<a id="lesson-17"></a>
+
+## 第 17 课 · 让中间库传递公共头文件的 C++17 要求
+
+[本课练习](../02-targets/07-public-version-dependency/README.md)
+
+源码注释里记下的判断是：`PRIVATE lab_version` 让 `lab_status` 自己收到版本头文件的搜索路径和 C++17 要求。打卡复查时先保留这个写法，以 C++14 为基线构建 Debug。`lab_status.lib` 成功生成；编译应用时，`main.cpp` 包含的 `status.h` 找不到 `lab/version.h`，报 C1083。
+
+复查时助手把中间库的声明改为 `target_link_libraries(lab_status PUBLIC lab_core lab_version)`。应用仍然只链接 `lab_status`。两个目标都会编译包含 `status.h` 的源码，因此都需要版本接口。生成的 Debug 工程设置如下。
+
+| 目标 | 修复前 | 修复后 |
+| --- | --- | --- |
+| lab_core | C++14 | C++14 |
+| lab_status | C++17 | C++17 |
+| lab_probe | C++14 | C++17 |
+
+再次构建成功。程序输出 `LAB v4!` 和 `Diagnostics enabled`，说明控制诊断调用的 Debug 宏也沿这条依赖传到了应用。
