@@ -216,3 +216,13 @@ Diagnostics enabled
 | lab_probe | C++14 | C++17 |
 
 再次构建成功。程序输出 `LAB v4!` 和 `Diagnostics enabled`，说明控制诊断调用的 Debug 宏也沿这条依赖传到了应用。
+
+<a id="lesson-18"></a>
+
+## 第 18 课 · 把 C++17 版本依赖收回到库的实现
+
+[本课练习](../02-targets/08-private-version-implementation/README.md)
+
+本次由助手把改法写进源码。`status.h` 只用 `std::string` 声明返回类型。`status.cpp` 包含版本头文件，取得 `std::string_view` 后在库内构造返回的字符串。这样 `lab_status` 可以私有链接 `lab_version`，应用读到的声明也可以用 C++14 编译。
+
+Debug 宏随版本依赖一起收回到库内，所以判断移入 `print_status()`，应用直接调用该函数。打卡时以 `-DCMAKE_CXX_STANDARD=14` 重新配置，Debug 和 Release 编译命令中，`main.cpp` 均使用 `/std:c++14`，`status.cpp` 均使用 `/std:c++17`。两版都输出 `LAB v4!`，仅 Debug 多输出一行 `Diagnostics enabled`。
